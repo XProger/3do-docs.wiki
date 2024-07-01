@@ -18,7 +18,7 @@ GRAFERR_CELTIMEOUT is returned if the cel engine times out during the rendering 
 Folio call implemented in Graphics folio V20. This call became an SWI in Graphics folio V24.
 
 ### Associated Files
-graphics.h, graphics.lib
+[graphics.h](https://github.com/trapexit/3do-devkit/blob/master/include/3do/graphics.h), graphics.lib
 
 ### Notes
 DrawCels() operates faster when the task or thread calling it owns the bitmap, as opposed to simply calling OpenItem() on the bitmap.
