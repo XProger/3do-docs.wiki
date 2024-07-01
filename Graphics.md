@@ -5,4 +5,4 @@
 * [Using the Cel Engine]()
 * [Tips and Techniques]()
 * Reference
-  * [Graphics Folio Calls]()
+  * [Graphics Folio Calls](folio-calls)
