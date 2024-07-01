@@ -1,9 +1,8 @@
-## 3DO Portfolio
-### Supplementary Materials
+# Supplementary Materials
 * [Lib3DO Functions and Macros]()
 * [CD-ROM Mastering Guide]()
 * [Getting Started With 3DO Portfolio]()
-### Portfolio System
+# Portfolio System
 * [Understanding the Kernel]()
 * [Tasks and Threads]()
 * [Using Tags and TagArgs]()
@@ -31,7 +30,7 @@
   * [Compression Folio Calls]()
   * [Portfolio Items]()
 
-### Music and Audio
+# Music and Audio
 * [How To Write Audio Software]()
 * [Understanding 3DO Audio]()
 * [Preparing Instruments]()
@@ -47,7 +46,7 @@
   * [Music Library Calls]()
   * [Instrument Templates]()
 
-### Graphics
+# Graphics
 * [Understanding 3DO Graphics]()
 * [Understanding the Display Generator]()
 * [Understanding the Cel Engine and SPORT]()
