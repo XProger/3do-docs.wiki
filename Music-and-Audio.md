@@ -8,7 +8,4 @@
 * [Creating and Playing Juggler Objects]()
 * [Playing MIDI Scoresaudio folio resources]()
 * [Tips and Techniques]()
-* Reference
-  * [Audio Folio Calls]()
-  * [Music Library Calls]()
-  * [Instrument Templates]()
+* [Reference](Reference)
