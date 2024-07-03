@@ -7,8 +7,8 @@ Err DrawCels (Item bitmapItem, CCB *ccb)
 This call sets up the cel engine according to parameters in the bitmapItem, and then submits to the cel hardware the list of cels specified by the ccb argument. When the call returns, the cels have been rendered.
 
 ### Arguments
-* bitmapItem - Item number of a bitmap.
-* ccb - Pointer to the first of one or more CCB structures.
+* `bitmapItem` Item number of a bitmap.
+* `ccb` Pointer to the first of one or more CCB structures.
 
 ### Return Value
 The call returns 0 if successful or an error code (a negative value) if an error occurs.
