@@ -7,3 +7,6 @@
 * [JString Folio Calls](JString-Folio-Calls)
 * [Compression Folio Calls](Compression-Folio-Calls)
 * [Portfolio Items](Portfolio-Items)
+* [Audio Folio Calls]()
+* [Music Library Calls]()
+* [Instrument Templates]()
