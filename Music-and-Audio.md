@@ -7,4 +7,4 @@
 * [Using the Sound Spooler](Using-the-Sound-Spooler)
 * [Creating and Playing Juggler Objects](Creating-and-Playing-Juggler-Objects)
 * [Playing MIDI Scoresaudio folio resources](Playing-MIDI)
-* [Tips and Techniques](Audio-Tips-and-Techniques)
+* [Audio Tips and Techniques](Audio-Tips-and-Techniques)
