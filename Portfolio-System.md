@@ -15,4 +15,3 @@
 * [The Math Folio](The-Math-Folio)
 * [Access: A Simple User Interface](Access-A-Simple-User-Interface)
 * [Portfolio Items](Portfolio-Items)
-* [Reference](Reference)
