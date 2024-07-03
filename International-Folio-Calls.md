@@ -1,9 +1,9 @@
-* [AddTimes](AddTimes) Adds two time values together.
-* [CompareTimes](CompareTimes) Compares two time values.
-* [CreateTimerIOReq](CreateTimerIOReq) Creates a timer device I/O request.
-* [DeleteTimerIOReq](DeleteTimerIOReq) Delete a timer device I/O request.
-* [SubTimes](SubTimes) Subtracts one time value from another.
-* [TimeLaterThan](TimeLaterThan) Returns whether a time value comes before another.
-* [TimeLaterThanOrEqual](TimeLaterThanOrEqual) Returns whether a time value comes before or at the same time as another.
-* [WaitTime](WaitTime) Waits for a given amount of time to pass.
-* [WaitUntil](WaitUntil) Waits for a given amount of time to pass.
+* [intlCloseLocale](intlCloseLocale) Terminate use of a locale item
+* [intlCompareStrings](intlCompareStrings) Compare two character strings
+* [intlConvertString](intlConvertString) Change attributes of a character string
+* [intlFormatDate](intlFormatDate) Format a date according to a specified format
+* [IntlFormatNumber](IntlFormatNumber) Format a number in a localized manner.
+* [intlGetCharAttrs](intlGetCharAttrs) Return attributes of a specified character
+* [intlLookupLocale](intlLookupLocale) Return a pointer to the locale structure for an Item
+* [intlOpenLocale](intlOpenLocale) Gain access to a locale item
+* [intlTransliterateString](intlTransliterateString) Convert a character string from one character set to another
