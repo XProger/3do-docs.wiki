@@ -4,5 +4,4 @@
 * [Using the Display Generator](Using-the-Display-Generator)
 * [Using the Cel Engine](Using-the-Cel-Engine)
 * [Tips and Techniques](Graphics-Tips-and-Techniques)
-* Reference
-  * [Graphics Folio Calls](Graphics-Folio-Calls)
+* [Reference](Reference)
