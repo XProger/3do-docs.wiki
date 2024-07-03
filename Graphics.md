@@ -3,4 +3,4 @@
 * [Understanding the Cel Engine and SPORT](Understanding-the-Cel-Engine-and-SPORT)
 * [Using the Display Generator](Using-the-Display-Generator)
 * [Using the Cel Engine](Using-the-Cel-Engine)
-* [Tips and Techniques](Graphics-Tips-and-Techniques)
+* [Graphics Tips and Techniques](Graphics-Tips-and-Techniques)
