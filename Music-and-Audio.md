@@ -9,4 +9,3 @@
 * [Playing MIDI Scoresaudio folio resources](Playing-MIDI)
 * [Tips and Techniques](Audio-Tips-and-Techniques)
 * [Instrument Templates](Instrument-Templates)
-* [Reference](Reference)
