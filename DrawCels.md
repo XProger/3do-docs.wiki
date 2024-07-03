@@ -1,7 +1,7 @@
 Draws a list of cels (one or more) to the buffer of a bitmap.
 ### Synopsis
 ```c
-Err DrawCels (Item bitmapItem, CCB *ccb)
+Err DrawCels(Item bitmapItem, CCB *ccb)
 ```
 ### Description
 This call sets up the cel engine according to parameters in the bitmapItem, and then submits to the cel hardware the list of cels specified by the ccb argument. When the call returns, the cels have been rendered.
