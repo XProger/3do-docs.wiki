@@ -116,7 +116,7 @@ The macros MakeCCBRelative and ClearFlag are defined in graphics.h.
 ## Partial Images
 :question: How can I save partial images? For example, I want to use SPORT to put a horizontal band of art on the screen that doesn't necessarily start at the top.
 
-:exclamation: Use [GetPixelAddress()](GetPixelAddress) to get the address of bitmap data in any position on the screen. Vertically adjacent pairs of lines on the screen are shared in the same memory locations. [GetPixelAddress()](GetPixelAddress) returns a non-word-aligned value for pixels on odd-numbered lines in a bitmap. Bitmap memory is directly accessible to the application program. Once you have the addresses for sections of the screen, you can use any ordinary mechanism (such as memcpy or [CopyVRAMPages()](CopyVRAMPages)) to save and restore the memory.
+:exclamation: Use [GetPixelAddress()](GetPixelAddress) to get the address of bitmap data in any position on the screen. Vertically adjacent pairs of lines on the screen are shared in the same memory locations. [GetPixelAddress()](GetPixelAddress) returns a non-word-aligned value for pixels on odd-numbered lines in a bitmap. Bitmap memory is directly accessible to the application program. Once you have the addresses for sections of the screen, you can use any ordinary mechanism (such as [memcpy()](memcpy) or [CopyVRAMPages()](CopyVRAMPages)) to save and restore the memory.
 
 ***
 
