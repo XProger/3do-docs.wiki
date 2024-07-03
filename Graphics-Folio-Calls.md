@@ -6,13 +6,13 @@
 * [CopyVRAMPagesDefer](CopyVRAMPagesDefer) Copies a contiguous number of VRAM pages to a VRAM destination asynchronously.
 * [CreateBitmap](CreateBitmap) Creates a bitmap.
 * [CreateScreenGroup](CreateScreenGroup) Creates a screen group and all its screens, bitmaps, buffers, and VDLs.
-* [CreateVBLIOReq](CreateVBLIOReq) Returns an I/O request for use with WaitVBL() and WaitVBLDefer().
+* [CreateVBLIOReq](CreateVBLIOReq) Returns an I/O request for use with [WaitVBL()](WaitVBL) and [WaitVBLDefer()](WaitVBLDefer).
 * [CreateVRAMIOReq](CreateVRAMIOReq) Returns an I/O request for use with SPORT transfer calls.
 * [DeleteBitmap](DeleteBitmap) Deletes a bitmap item.
 * [DeleteScreenGroup](DeleteScreenGroup) Deletes a screen group and its associated data structures.
-* [DeleteVBLIOReq](DeleteVBLIOReq) Delete an I/O request created by CreateVBLIOReq().
+* [DeleteVBLIOReq](DeleteVBLIOReq) Delete an I/O request created by [CreateVBLIOReq()](CreateVBLIOReq).
 * [DeleteVDL](DeleteVDL) Deletes a VDL and all its associated data structures.
-* [DeleteVRAMIOReq](DeleteVRAMIOReq) Delete an I/O request created by CreateVRAMIOReq().
+* [DeleteVRAMIOReq](DeleteVRAMIOReq) Delete an I/O request created by [CreateVRAMIOReq()](CreateVRAMIOReq).
 * [DisableHAVG](DisableHAVG) Disables horizontal averaging.
 * [DisplayOverlay](DisplayOverlay) Displays a bitmap overlaying all screens.
 * [DisplayScreen](DisplayScreen) Displays the bitmap(s) of the specified screen (or screens).
