@@ -10,3 +10,4 @@
 * [Audio Folio Calls]()
 * [Music Library Calls]()
 * [Instrument Templates]()
+* [Graphics Folio Calls](Graphics-Folio-Calls)
