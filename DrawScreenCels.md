@@ -2,15 +2,15 @@ Draws a list of cels (one or more) to the bitmaps of a screen.
 
 ### Synopsis
 ```c
-Err DrawScreenCels (Item screenItem, CCB *ccb)
+Err DrawScreenCels(Item screenItem, CCB *ccb)
 ```
 
 ### Description
 DrawScreenCels traverses the list of bitmaps associated with the screen specified by the screenItem argument, calling DrawCels() for each bitmap. When this call returns, all cels are rendered into all bitmaps of the screen.
 
 ### Arguments
-* screenItem - Item number of a screen structure.
-* ccb - Pointer to the first of one or more CCB structures.
+* `screenItem` Item number of a screen structure.
+* `ccb` Pointer to the first of one or more CCB structures.
 
 ### Return Value
 The call returns 0 if successful or an error code (a negative value) if an error occurs.
