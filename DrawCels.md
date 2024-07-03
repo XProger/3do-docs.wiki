@@ -21,7 +21,7 @@ Folio call implemented in Graphics folio V20. This call became an SWI in Graphic
 [graphics.h](https://github.com/trapexit/3do-devkit/blob/master/include/3do/graphics.h), graphics.lib
 
 ### Notes
-DrawCels() operates faster when the task or thread calling it owns the bitmap, as opposed to simply calling OpenItem() on the bitmap.
+[DrawCels()](DrawCels) operates faster when the task or thread calling it owns the bitmap, as opposed to simply calling [OpenItem()](OpenItem) on the bitmap.
 
 ### See Also
 [DrawScreenCels()](DrawScreenCels)
