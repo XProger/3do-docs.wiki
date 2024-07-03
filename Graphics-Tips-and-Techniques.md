@@ -65,7 +65,7 @@ A new feature called super clipping helps speed things up when portions of a cel
 * Packed cels with transparency render faster than unpacked cels.
 * Small cels render faster than big ones, even when scaled.
 
-See also: Huge [Cels Draw Slowly](#Cels-Draw-Slowly).
+See also: [Huge Cels Draw Slowly](#Huge-Cels-Draw-Slowly).
 
 ***
 
