@@ -2,7 +2,7 @@
 ## Creating Off-Screen Bitmaps
 :grey_question: I want to create off-screen bitmaps and render cels into them using [DrawCels()](DrawCels). I want bitmaps ranging in size from a few pixels to about 200 x 100 pixels.
 
-:grey_exclamation: Use [CreateBitMap()](CreateBitMap) and specify the TagArg elements that deal with bitmap height and width.
+:grey_exclamation: Use [CreateBitmap()](CreateBitmap) and specify the TagArg elements that deal with bitmap height and width.
 
 ***
 
