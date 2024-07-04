@@ -10,7 +10,7 @@ DrawScreenCels traverses the list of bitmaps associated with the screen specifie
 
 ### Arguments
 * `screenItem` Item number of a screen structure.
-* `ccb` Pointer to the first of one or more CCB structures.
+* `ccb` Pointer to the first of one or more [CCB](CCB) structures.
 
 ### Return Value
 The call returns 0 if successful or an error code (a negative value) if an error occurs.
