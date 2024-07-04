@@ -1,7 +1,7 @@
 Closes a system item.
 ### Synopsis
 ```c
-Err CloseItem( Item i )
+Err CloseItem(Item i)
 ```
 
 ### Description
