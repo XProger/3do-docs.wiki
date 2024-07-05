@@ -288,9 +288,9 @@ typedef struct Node
 /* bits 4-7 are reserved for the system */
 /* bits 0-3 are available for node specific use by the system */
 #define NODE_RSRV1       0x40
-#define NODE_SIZELOCKED  0x20           /* The size of this item has been locked down */
-#define NODE_ITEMVALID   0x10           /* This is an ItemNode */
-#define NODE_NAMEVALID   0x80           /* This node's namefield is valid */
+#define NODE_SIZELOCKED  0x20           // The size of this item has been locked down
+#define NODE_ITEMVALID   0x10           // This is an ItemNode
+#define NODE_NAMEVALID   0x80           // This node's namefield is valid
 ```
 
 ## MinNode and NamelessNode Structures
