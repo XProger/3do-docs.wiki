@@ -45,13 +45,13 @@ The kernel keeps a list of free memory lists for each owner of memory. For examp
 
 **Note:** Threads share the free memory lists with their parent and sibling threads. Access to these lists is controlled by a semaphore.
 
-In addition to the free memory pools for tasks, there is a system-wide free memory pool that contains the unused memory that the kernel owns. The next section explains how memory is transferred from the system-wide free memory pool to the free memory pools for specific tasks.
+In addition to the free memory pools for tasks, there is a `system-wide free memory pool` that contains the unused memory that the kernel owns. The next section explains how memory is transferred from the `system-wide free memory pool` to the free memory pools for specific tasks.
 
 ## How Memory Allocation Works
 The following sections take you step-by-step through the process of memory allocation and illustrates what happens to memory pools, lists, and blocks at each step.
 
 ### The Beginning: The System-Wide Free Memory Pool
-In the beginning, after the system is started and before any user tasks are launched, there is a system-wide free memory pool with `DRAM` and `VRAM`. Figure 1 shows this memory pool.
+In the beginning, after the system is started and before any user tasks are launched, there is a `system-wide free memory pool` with `DRAM` and `VRAM`. Figure 1 shows this memory pool.
 
 ![image](https://github.com/XProger/3do-docs/assets/796763/8e5e9a39-b2f6-41f5-9cc2-50515343a189)
 
@@ -60,7 +60,7 @@ In the beginning, after the system is started and before any user tasks are laun
 Figure 1 illustrates that the system software allocates a number of pages for itself (currently 19 pages of `DRAM` and 1 page of `VRAM` for a system with 2 MB `DRAM` and 1 MB `VRAM`). On current 3DO systems with 2 MB of `DRAM` and 1 MB of `VRAM`, this leaves at least 1440 KB of DRAM and 1008 KB of `VRAM` for applications. In certain cases, the operating system can free additional memory for applications.
 
 ### A Task Gets a Free Memory Pool
-Next, the first user task is launched. The kernel creates a `free memory pool` for each new task. The pool consists of two `free memory lists`: one for `DRAM` and one for `VRAM`. The kernel then gives the task the memory it needs to get started (the amount needed for the task's code, global variables, and stack) by transferring the necessary pages of `DRAM` and `VRAM` from the system-wide free memory pool to the task's pool, thereby making the task the owner of the memory. Figure 2 shows the result.
+Next, the first user task is launched. The kernel creates a `free memory pool` for each new task. The pool consists of two `free memory lists`: one for `DRAM` and one for `VRAM`. The kernel then gives the task the memory it needs to get started (the amount needed for the task's code, global variables, and stack) by transferring the necessary pages of `DRAM` and `VRAM` from the `system-wide free memory pool` to the task's pool, thereby making the task the owner of the memory. Figure 2 shows the result.
 
 **Note:** A task's `VRAM` pool is usually empty when the task first starts up.
 
@@ -106,7 +106,7 @@ A second task is now launched. Like all new tasks, it gets its own free memory p
 **Figure 7:** _A second task receives its own free memory pool._
 
 ### The System-Wide Free Memory Pool Is Drained
-The two tasks keep allocating memory blocks from their free memory pools, and the kernel continues to replenish the task pools from the system-wide free memory pool when necessary. Finally, the system-wide free memory pool gets low on memory, as shown in Figure 8.
+The two tasks keep allocating memory blocks from their free memory pools, and the kernel continues to replenish the task pools from the `system-wide free memory pool` when necessary. Finally, the `system-wide free memory pool` gets low on memory, as shown in Figure 8.
 
 ![image](https://github.com/XProger/3do-docs/assets/796763/8488221d-17a4-4a0e-a5c9-270c5018d29d)
 
@@ -115,7 +115,7 @@ The two tasks keep allocating memory blocks from their free memory pools, and th
 ### Tasks Reclaim Memory and Return It to the Kernel
 When the tasks try to allocate more memory, the system calls [ScavengeMem()](ScavengeMem) on the tasks behalf, as shown Figure 9.
 
-[ScavengeMem()](ScavengeMem()) returns any completely unused pages of memory in a task's free memory pool to the system-wide `free memory pool`, thereby making the pages available to other tasks.
+[ScavengeMem()](ScavengeMem()) returns any completely unused pages of memory in a task's free memory pool to the `system-wide free memory pool`, thereby making the pages available to other tasks.
 
 ![image](https://github.com/XProger/3do-docs/assets/796763/69dac8c9-8911-48cf-8d55-1d901fdcb552)
 
@@ -174,10 +174,10 @@ You can use the following optional flags to specify alignment (where the block i
 * `MEMTYPE_INPAGE` Allocates a memory block that does not cross page boundaries.
 * `MEMTYPE_SYSTEMPAGESIZE` Allocates a memory block that starts on a memory protection page boundary as opposed to a `SPORT` page boundary.
 * `MEMTYPE_STARTPAGE` Allocates a memory block that starts on a page boundary. When allocating `VRAM`, this flag tells the system to allocate memory at the start of a `SPORT` page (2 KB boundaries) as opposed to a memory protection page. To always use the memory protection page size, you must also set the `MEMTYPE_SYSTEMPAGESIZE` flag.
-* `MEMTYPE_MYPOOL` Allocates a memory block from memory that is already in your task's `free memory pool`. This means that if there is not sufficient memory in the task's pool, the kernel will not allocate additional memory from the system-wide free memory pool.
+* `MEMTYPE_MYPOOL` Allocates a memory block from memory that is already in your task's `free memory pool`. This means that if there is not sufficient memory in the task's pool, the kernel will not allocate additional memory from the `system-wide free memory pool`.
 * `MEMTYPE_FROMTOP` Causes the allocation to come from the top of the task's free pool instead of from the bottom.
 
-If there is insufficient memory in a task's `free memory pool` to allocate the requested memory, the kernel automatically transfers the necessary pages of additional memory from the system-wide `free memory pool` to the task's `free memory pool`. The only exceptions are when there is not enough memory in both pools together to satisfy the request, or when the `MEMTYPE_MYPOOL` memory flag-which specifies that the memory block must be allocated only from the task's current `free memory pool` is set.
+If there is insufficient memory in a task's `free memory pool` to allocate the requested memory, the kernel automatically transfers the necessary pages of additional memory from the `system-wide free memory pool` to the task's `free memory pool`. The only exceptions are when there is not enough memory in both pools together to satisfy the request, or when the `MEMTYPE_MYPOOL` memory flag-which specifies that the memory block must be allocated only from the task's current `free memory pool` is set.
 
 ## Freeing a Memory Block
 To free a memory block allocated with [AllocMem()](AllocMem), use [FreeMem()](FreeMem):
@@ -227,8 +227,8 @@ typedef struct MemInfo
 } MemInfo;
 ```
 This structure contains the following information:
-* `minfo_SysFree` The amount of memory, in bytes, of the specified memory type in the system-wide `free memory pool`. The pool contains only full pages of memory.
-* `minfo_SysLargest` The size, in bytes, of the largest series of contiguous pages of the specified memory type in the system-wide `free memory pool`.
+* `minfo_SysFree` The amount of memory, in bytes, of the specified memory type in the `system-wide free memory pool`. The pool contains only full pages of memory.
+* `minfo_SysLargest` The size, in bytes, of the largest series of contiguous pages of the specified memory type in the `system-wide free memory pool`.
 * `minfo_TaskFree` The amount of memory, in bytes, of the specified type in the task's `free memory pool`.
 * `minfo_TaskLargest` The size, in bytes, of the largest contiguous block of the specified memory type that can be allocated from the task's `free memory pool`.
 
@@ -272,23 +272,227 @@ bool IsMemReadable(void *mem, int32 size);
 bool IsMemWritable(void *mem, int32 size);
 To both functions, you supply a pointer to a memory region and the size of that region. The functions return TRUE if the current task or thread can access the complete memory region.
 
+# Reclaiming Memory for Other Tasks
+When you free a large chunk of memory, it is good practice to return the pages to the `system-wide free memory pool` with [ScavengeMem()](ScavengeMem), so other tasks can use them:
+```c
+int32 ScavengeMem(void)
+```
+This function finds pages of memory from which no memory is allocated in the task's free memory pool and gives those pages back to the `system-wide free memory pool`. The function returns the amount of memory that was returned to the `system-wide free memory pool`, in bytes, or it returns 0 if no memory was returned.
 
+# Allowing Other Tasks to Write to Your Memory
+When a task owns memory, other tasks cannot write to that memory unless the task gives them permission. To give another task permission to write to one or more of your memory pages, or to revoke write permission that was previously granted, call [ControlMem()](ControlMem):
+```c
+Err ControlMem(void *p, int32 size, int32 cmd, Item task)
+```
+Each page of memory has a control status that specifies which task owns the memory and which tasks can write to it. Calls to [ControlMem()](ControlMem) change the control status for entire pages. The `p` argument, a pointer to a memory location, and the `size` argument, the amount of the contiguous memory, in bytes, beginning at the memory location specified by the `p` argument, specify which memory control status to change. If `p` and `size` arguments specify any part of a page, changes are made to the entire page. The `task` argument specifies which task to change the control status for. You can make multiple calls to [ControlMem()](ControlMem) to change the control status for more than one task. The `cmd` argument is a constant that specifies the change to be made to the control status. The possible values are given below:
+* `MEMC_OKWRITE` Grants permission to write to the memory of the task specified by the task argument. Currently, a task argument value of 0 is not supported for this operation.
+* `MEMC_NOWRITE` Revokes permission to write to the memory from the task specified by the task argument. A task argument value of 0 revokes the write permission for all tasks.
+(One other possible value, `MEMC_GIVE`, is described in the next section.)
 
+For a task to change the control status of memory pages with [ControlMem()](ControlMem), it must own that memory, with one exception: a task that has write access to memory it doesn't own can relinquish its write access using `MEMC_NOWRITE` as the value of the `cmd` argument.
 
+A task can use [ControlMem()](ControlMem) to prevent itself from writing to memory that it owns, which is useful during debugging.
 
+# Transferring Memory to Other Tasks
+The previous section explained how to use [ControlMem()](ControlMem) to grant and revoke write access to memory pages. You can also use [ControlMem()](ControlMem) to transfer ownership of memory pages to other tasks:
+```c
+Err ControlMem(void *p, int32 size, int32 cmd, Item task)
+```
+If the value of the `cmd` argument is `MEMC_GIVE`, the call gives the memory pages to the task specified by the task argument. In this case, the `p` argument, a pointer to a memory location, and the `size` argument, the amount of the contiguous memory, in bytes, beginning at the memory location specified by the `p` argument, together specify the memory to give away. If these two arguments specify any part of a page, the entire page is given away.
 
+You can also give memory pages back to the kernel-and thereby return them to the `system-wide free memory pool` by calling [ControlMem()](ControlMem) as described here, but with 0 as the value of the task argument. Memory pages can be returned to the kernel automatically when a task calls the [ScavengeMem()](ScavengeMem) function described in Reclaiming Memory for Other Tasks.
 
+# Using Private Memory Lists
+If you have dynamic components running and allocating memory, it may be necessary to limit the amount of memory certain threads can use. You can create a private memory for those threads, memory list. Those threads would only allocate memory from this list and since you can control the total amount of memory in the private memory list, you can control the maximum amount of memory that certain threads can allocate.
 
+## Creating a Private Memory List
+You can create a private memory list by calling the [AllocMemList()](AllocMemList) function:
+```c
+MemList *AllocMemList(const void *p, const char *name)
+```
+The `p` argument is a pointer to a memory address of the type of memory (either `DRAM` or `VRAM`) you want to store in the list. A single memory list can store either `DRAM` or `VRAM`, but not both. You use the name argument to name the memory list. The return value is a pointer to the resulting `MemList` structure, or `NULL` if an error occurred.
 
+## Adding Memory to a Private Memory List
+Initially, the memory list you create with [AllocMemList()](AllocMemList) is empty. To add memory to the list, use the [FreeMemToMemList()](FreeMemToMemList) function:
+```c
+void FreeMemToMemList(MemList *ml, void *p, int32 size)
+```
+The `ml` argument is a pointer to the memory list from which to free the memory. The `p` argument is a pointer to the memory to free. The memory block must be properly aligned in position and size for the type of memory being manipulated. The alignment granularity can be determined with [GetMemAllocAlignment()](GetMemAllocAlignment). The number returned by this function indicates the alignment needed for the pointer; the size of the memory block being freed must also be a multiple of this value. Your task must already own this memory. The type of the memory to free must be the same as the type specified in the `p` argument of [AllocMemList()](AllocMemList). The `size` argument specifies the amount of memory to move the free list, in bytes. You can move a block of any size to the free list.
 
+## Allocating Memory From a Private Memory List
+Once you've created a private memory list and put memory into it, you can allocate memory from the list with the [AllocMemFromMemList()](AllocMemFromMemList) function:
+```c
+void *AllocMemFromMemList(MemList *ml, int32 size, uint32 memFlags)
+```
+The `ml` argument is a pointer to the memory list from which to allocate the memory. The `size` argument specifies the size of the block to allocate, in bytes. The `memtype` argument contains flags that specify the type of memory to allocate, the alignment of the block with respect to the page, and so on; these flags can include `MEMTYPE_ANY`, `MEMTYPE_VRAM`, `MEMTYPE_DRAM`, `MEMTYPE_BANKSELECT`, `MEMTYPE_BANK1`, `MEMTYPE_BANK2`, `MEMTYPE_DMA`, `MEMTYPE_CEL`, `MEMTYPE_AUDIO`, `MEMTYPE_DSP`, `MEMTYPE_FILL`, `MEMTYPE_INPAGE`, `MEMTYPE_STARTPAGE`, `MEMTYPE_SYSTEMPAGESIZE`, and `MEMTYPE_MYPOOL`. Note that the flags that specify the actual memory type (such as `MEMTYPE_DRAM`) must match the type of the memory contained in the list. For complete descriptions of these flags, see [Allocating a Memory Block](#Allocating-a-Memory-Block). The function returns a pointer to the block that was allocated or `NULL` if there was not enough memory in the list to satisfy the request.
 
+To free memory that you've allocated with [AllocMemFromMemList()](AllocMemFromMemList), you must use only [FreeMemToMemList()](FreeMemToMemList) (described in the next section). Each memory allocation function has a corresponding deallocation function; if you use another memory allocation function, you must use its corresponding deallocation function.
 
+## Freeing Memory to a Private Memory List
+To free a block of memory that you've allocated from a private memory list and return it to the list, you use the [FreeMemToMemList()](FreeMemToMemList) function:
+```c
+void FreeMemToMemList(MemList *ml, void *p, int32 size)
+```
+The `ml` argument is a pointer to the memory list from which the block was allocated. The `p` argument is a pointer to the block to free. The `size` argument specifies the size of the block to free, in bytes.
 
+## Deallocating a Private Memory List
+To deallocate a private memory list, you first empty it (using [ControlMem()](ControlMem) to return the memory pages to the kernel, as described in [Transferring Memory to Other Tasks](#Transferring-Memory-to-Other-Tasks)) and then use the [FreeMemList()](FreeMemList) function:
+```c
+void FreeMemList(MemList *ml)
+```
+The `ml` argument is a pointer to the memory list to deallocate. If the list is not empty, any memory it contains is lost.
 
+## Sharing Private Memory Lists Among Threads
+To use a single memory list from multiple independent threads, there must be extra protection so the threads don't corrupt the shared data structure. To share a memory list, you must attach a semaphore item to the `MemList` structure. This is done by creating a semaphore item and putting its Item number in the `meml_Sema4` field of the `MemList` structure.
 
+# Using Private Memory Pools
+In addition to using private memory lists, a task can also use private memory pools. Each task gets a `free memory pool` when it is created. Tasks can also create additional `free memory pool`'s, which, like the pools created by the kernel, are simply lists of `free memory list`'s. When a task creates a free memory pool containing its private memory lists, it can use a single function call to allocate or deallocate any of the types of memory in those lists. The functions for doing this are described in the following sections.
 
+As with memory lists, tasks can only use memory pools that they own. This means that the `system-wide free memory pool` is off-limits to tasks, as are memory pools belonging to other tasks.
 
+## Creating a Memory Pool
+To create a memory pool, you must prepare a List structure using the [InitList()](InitList) function:
+```c
+void InitList(List *l, const char *name)
+```
+Once the List structure is initialized, you can then allocate some `MemList` structures using the technique described in the previous section. Every memory list you create can then be added to the memory pool by calling the [AddHead()](AddHead) function:
+```c
+void AddHead(List *l, Node *n)
+```
 
+## Allocating Memory From a Specific Memory Pool
+To allocate memory from a specific free memory pool, you use the [AllocMemFromMemLists()](AllocMemFromMemLists) function:
+```c
+void *AllocMemFromMemLists(List *l, int32 size, uint32 memflags)
+```
+The `l` argument is the `free memory pool` from which to allocate a memory block. As noted earlier, this pool must be owned by the calling task. The `size` argument specifies the size of the block to allocate, in bytes. The `memflags` argument specifies the type of memory to allocate, the alignment of the block with respect to the page, and so on; these flags can include `MEMTYPE_ANY`, `MEMTYPE_VRAM`, `MEMTYPE_DRAM`, `MEMTYPE_BANKSELECT`, `MEMTYPE_BANK1`, `MEMTYPE_BANK2`, `MEMTYPE_DMA`, `MEMTYPE_CEL`, `MEMTYPE_AUDIO`, `MEMTYPE_DSP`, `MEMTYPE_FILL`, `MEMTYPE_INPAGE`, `MEMTYPE_SYSTEMPAGESIZE`, `MEMTYPE_STARTPAGE`, and `MEMTYPE_MYPOOL`. For complete descriptions of these flags, see [Allocating a Memory Block](#Allocating-a-Memory-Block). The function returns a pointer to the block that was allocated, or `NULL` if there was not enough memory in the list to satisfy the request.
+
+To free memory that you've allocated with [AllocMemFromMemLists()](AllocMemFromMemLists), you can only use [FreeMemToMemLists()](FreeMemToMemLists) (described in the next section). Each memory allocation function has a corresponding deallocation function; if you use another memory allocation function, you must use its corresponding deallocation function.
+
+## Freeing Memory to a Specific Memory Pool
+To free a block of memory allocated with [AllocMemFromMemLists()](AllocMemFromMemLists), you use the [FreeMemToMemLists()](FreeMemToMemLists) function:
+```c
+void FreeMemToMemLists(List *l, void *p, int32 size)
+```
+The `l` argument is a pointer to the memory pool from which the block was allocated. The `p` argument is a pointer to the block to free. The `size` argument is the size of the block to free, in bytes.
+
+# Getting Memory From the System-Wide Free Memory Pool
+When there is insufficient memory in a task's `free memory pool` to allocate a block of memory, the kernel automatically provides additional memory pages from the `system-wide free memory pool`. Tasks can also get pages directly from the `system-wide free memory pool` by calling the [AllocMemBlocks()](AllocMemBlocks) function:
+```c
+void *AllocMemBlocks(int32 size, uint32 typebits)
+```
+The `size` argument specifies the amount of memory to transfer, in bytes. If the specified size is not a multiple of the page size for the type of memory requested, the kernel transfers enough full pages to satisfy the request.
+
+The first 4 bytes of the allocated block contain the actual number of bytes allocated. This isn't true when `MEMTYPE_FILL` is supplied.
+
+The `typebits` argument specifies the type of memory to transfer. This argument can contain any of the following memory allocation flags: `MEMTYPE_ANY`, `MEMTYPE_VRAM`, `MEMTYPE_DRAM`, `MEMTYPE_BANKSELECT`, `MEMTYPE_BANK1`, `MEMTYPE_BANK2`, `MEMTYPE_DMA`, `MEMTYPE_CEL`, `MEMTYPE_AUDIO`, and `MEMTYPE_DSP`. You must always set the `MEMTYPE_TASKMEM` flag when using this function.
+
+[AllocMemBlocks()](AllocMemBlocks) returns a pointer to the memory that was transferred. When you get the memory, you must call a function to free it, such as [FreeMemToMemList()](FreeMemToMemList) to move it to a specific memory list or [FreeMemToMemLists()](FreeMemToMemLists) to move it to a specific memory pool. For either function, use the pointer returned by [AllocMemBlocks()](AllocMemBlocks) as the value of the `p` argument. Use the size value that is stored in the first 4 bytes in the memory returned by the [AllocMemBlocks()](AllocMemBlocks) for the `size` argument.
+
+# Debugging Memory Usage
+Problems can occur when your application allocates or manages memory if the memory is misused or isn't freed up after use. A memory debugging module is provided to help spot memory management problems. The module replaces the memory allocation routines in your program with a superset that checks that the memory system is used correctly. These calls are activated when you do the following:
+1. Add [CreateMemDebug()](CreateMemDebug) as the first instruction in the [main()](main) routine of your program:
+```c
+Err CreateMemDebug(uint32 controlFlags, const TagArg *args);
+```
+`controlFlags` is a set of bit flags that control various options of the memory debugging code; `args` is a pointer to an array of tag arguments containing extra data for this function. See the [Kernel Folio Calls](Kernel-Folio-Calls) for a description of each flag. Currently, `args` must always be `NULL`.
+
+2. Add [DumpMemDebug()](DumpMemDebug and [DeleteMemDebug()](DeleteMemDebug) as the last instructions in the [main()](main) routine of your program.
+```c
+Err DumpMemDebug(const TagArg *args);
+Err DeleteMemDebug(void);
+```
+`args` is a pointer to an array of tag arguments containing extra data for this function. Currently `args` must always be `NULL`.
+
+3. Recompile your entire application with MEMDEBUG defined on the ARM compiler's command line. For the ARM compiler, this is done by adding `-DMEMDEBUG` to the compile line.
+
+4. Link your code with `memdebug.lib`
+A link order is important when using `memdebug.lib`. The memdebug library should come before `clib.lib`, but after everything else. That is, the link order should be:
+```
+[many .lib files] memdebug.lib clib.lib
+```
+
+Other than [CreateMemDebug()](CreateMemDebug), [DumpMemDebug()](DumpMemDebug), and [DeleteMemDebug()](DeleteMemDebug), there is no difference in the way your code works. When your program allocates memory, each memory allocation is tracked and managed. In addition, the memory debugging module makes sure that illegal or dangerous memory use is detected and flagged. When your program exits, any memory left allocated is displayed, along with the line number and source file from where memory was allocated.
+
+When all the control flags are turned on, the debugging code checks and reports the following problems:
+* Memory allocations of 0.
+* Memory freed with a `NULL` or bogus memory pointer.
+* Memory freed of a size that does not match the size of memory that was allocated.
+* NULL memory lists passed to [AllocMemFromMemLists()](AllocMemFromMemLists) or [FreeMemToMemLists()](FreeMemToMemLists).
+* Cookies on either side of all memory allocations are checked so they are not altered from the time a memory allocation is made to the time the memory is released. A change in the cookies indicates that your program is writing beyond the bounds of allocated memory.
+
+When `MEMDEBUG` is defined during compilation, all standard memory allocation calls are automatically vectored through the debugging code. This includes memory allocation calls made in previously compiled `.lib` files with which you might be linking. However, you can get better debugging information if you recompile everything in your project, including `.lib` files, with MEMDEBUG defined.
+
+If you call [DumpMemDebug()](DumpMemDebug) at any time within your application, you can get a detailed listing of all memory currently allocated, showing the source line and source file from which the allocation occurred. This function also outputs statistics about general memory allocation patterns including: the number of memory allocation calls that have been performed, the maximum number of bytes allocated at any one time, current amount of allocated memory, and so on. All of this information is displayed on a per-thread basis, as well as globally for all threads. When using link libraries that haven't been recompiled with `MEMDEBUG` defined, the memory debugging subsystem will still can track the allocations, but will not report the source file or line number where the error occurred. It reports `<unknown source file>` instead.
+
+An additional call, [SanityCheckMemDebug()](SanityCheckMemDebug), can find problems with memory. This call checks outstanding memory allocations and checks all cookies to see if they have been corrupted. For example, if you want to find the location of a chunk of memory is being corrupted, you could place [SanityCheckMemDebug()](SanityCheckMemDebug) calls throughout the program. Look at the return data of each call until you locate the place in the program where the cookies are corrupted.
+
+After you finish using any of these calls, turn off memory debugging before you create the final version of your program. Enabling memory debugging incurs an overhead of 32 bytes per allocation made. If you use the `MEMDEBUGF_PAD_COOKIES` option, this overhead grows to 64 bytes per allocation.
+
+# Example
+Most memory allocation involves nothing more than calling [AllocMem()](AllocMem) to allocate memory and [FreeMem()](FreeMem) to free memory. Here is a simple example.
+
+**Example 1:** _Allocating memory._
+```c
+#include "types.h"
+#include "mem.h"
+#include "stdio.h"
+
+int main(int32 argc, char **argv)
+{
+    void *memBlock;
+
+    memBlock = AllocMem(123, MEMTYPE_ANY);  /* allocate any type of memory */
+    if (memBlock)
+    {
+        /* memBlock now contains the address of a block of memory 123 bytes in size */
+        FreeMem(memBlock, 123); /* return the memory */
+    }
+    else
+    {
+        printf("Could not allocate memory!\n");
+    }
+}
+```
+
+# Function Calls
+The following list contains the memory calls. See [Kernel Folio Calls](Kernel-Folio-Calls) for more information on these calls.
+
+## Allocating Memory
+* [AllocMem()](AllocMem) Allocates a specified memory block.
+* [malloc()](malloc) Allocates memory.
+
+## Freeing Memory
+* [FreeMem()](FreeMem) Frees memory allocated with [AllocMem()](AllocMem).
+* [free()](free) Frees memory allocated with [malloc()](malloc).
+
+## Getting Information About Memory
+* [AvailMem()](AvailMem) Gets information about available memory.
+* [GetBankBits()](GetBankBits) Finds out which VRAM bank contains a memory location.
+* [GetMemType()](GetMemType) Gets the type of the specified memory.
+* [GetPageSize()](GetPageSize) Gets the number of bytes in a memory page.
+
+## Reclaiming Unused Memory
+* [ScavengeMem()](ScavengeMem) Returns a task's unused memory pages to the `system-wide free memory pool`.
+
+## Changing the Control Status of Memory
+* [ControlMem()](ControlMem) Grants or revokes write permission to memory, or gives memory to another task.
+
+## Using Private Memory Lists
+* [AllocMemFromMemList()](AllocMemFromMemList) Allocates memory from a private memory pool.
+* [FreeMemList()](FreeMemList) Frees a memory list.
+* [FreeMemToMemList()](FreeMemToMemList) Frees a private block of memory.
+
+## Using Memory Pools
+* [AllocMemBlocks()](AllocMemBlocks) Transfers pages of memory from the `system-wide free memory pool`.
+* [AllocMemFromMemLists()](AllocMemFromMemLists) Allocates a memory block from a list of memory lists.
+* [FreeMemToMemLists()](FreeMemToMemLists) Returns a block of memory to a `free memory pool`.
+
+## Debugging Memory Problems
+* [CreateMemDebug()](CreateMemDebug) Initializes memory debugging package
+* [DeleteMemDebug()](DeleteMemDebug) Releases memory debugging resources
+* [DumpMemDebug()](DumpMemDebug) Dumps memory allocation debugging information
+* [SanityCheckMemDebug()](SanityCheckMemDebug) Checks all current memory allocations to make sure all of the allocation cookies are intact
 
 
 
