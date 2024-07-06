@@ -6,7 +6,7 @@ Threads are a different kind of spawned or child task, which is more tightly bou
 The calls described in this chapter handle both tasks and threads. To use them, include the task.h header file in your application. This file contains the definitions for the tag arguments and data structures, plus the prototypes, for task-related functions.
 
 # Starting and Ending Tasks
-A user task on a CD can start on boot-up if it's named "LaunchMe." The operating system loads on boot-up and runs the executable code in LaunchMe, which starts a task that becomes the child of the shell-a user task. Once the user task is running, it can spawn child tasks in a manner similar to someone running a program from a terminal-the original user task uses a filesystem call to supply the filename of a file containing the executable code of a second task. The kernel launches the second task as a child of the first task.
+A user task on a CD can start on boot-up if it's named `LaunchMe.` The operating system loads on boot-up and runs the executable code in LaunchMe, which starts a task that becomes the child of the shell-a user task. Once the user task is running, it can spawn child tasks in a manner similar to someone running a program from a terminal-the original user task uses a filesystem call to supply the filename of a file containing the executable code of a second task. The kernel launches the second task as a child of the first task.
 
 ## Creating a Task
 Each task is an item in the system. Tasks are created through the [CreateItem()](CreateItem) function call, a low-level call that returns the item number of the new task. ([CreateItem()](CreateItem) is discussed in [Managing Items](Managing-Items).)
