@@ -9,7 +9,7 @@ The calls described in this chapter handle both tasks and threads. To use them, 
 A user task on a CD can start on boot-up if it's named `LaunchMe`. The operating system loads on boot-up and runs the executable code in `LaunchMe`, which starts a task that becomes the child of the shell-a user task. Once the user task is running, it can spawn child tasks in a manner similar to someone running a program from a terminal-the original user task uses a filesystem call to supply the filename of a file containing the executable code of a second task. The kernel launches the second task as a child of the first task.
 
 ## Creating a Task
-Each task is an item in the system. Tasks are created through the [CreateItem()](CreateItem) function call, a low-level call that returns the item number of the new task. ([CreateItem()](CreateItem) is discussed in [Managing Items](Managing-Items).)
+Each task is an item in the system. Tasks are created through the [CreateItem()](CreateItem) function call, a low-level call that returns the item number of the new task. ([CreateItem()](CreateItem) is discussed in [Managing Items](Managing-Items))
 
 Each task has a TCB (task control block) associated with it. The TCB data structure is created and maintained by the kernel; a user task can't write to the TCB directly. The settings of the various fields in the TCB are determined by the kind of task (privileged or non-privileged), the parameters passed to the kernel when the task is started, and changes made to the task while it runs. The kernel uses the TCB to allocate and control task resources, memory usage, and so on.
 
