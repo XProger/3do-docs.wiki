@@ -155,17 +155,130 @@ Now that you've seen the details of creating items using [CreateItem()](CreateIt
 
 Generally, use a convenience call whenever one is available for the type of item you want to create.
 
+# Using an Item
+Once an item is created or opened, you can manage it with the kernel item calls, which are described here.
 
+## Finding an Item
+To find an item by specifying its item type and a set of tag arguments or a name, use these calls.
+```c
+Item FindItem(int32 cType, const TagArg *tp)
+Item FindItemVA(int32 cType, uint32 tags, ...)
+Item FindNamedItem(int32 cType, const char *name)
+Item FindVersionedItem(int32 cType, const char *name, uint8 vers, uint8 rev)
+```
+[FindItem()](FindItem) accepts an item type value, which is created by [MkNodeID()](MkNodeID) as it is for the [CreateItem()](CreateItem) call. This value specifies the type of the item for which the call should search. The second argument, tp, is a pointer to an array of tag arguments the call should try to match. When the call is executed, it looks through the list of items and, if it finds an item of the specified item type whose tag arguments match those set in the tag argument array, it returns the item number of that item.
+[FindNamedItem()](FindNamedItem) calls [FindItem()](FindItem) after creating a `TagArg` for the name. When it searches through the item list, it checks names of all items of the specified type. If it finds a match, it returns the item number of that item.
 
+[FindVersionedItem()](FindVersionedItem) accepts `cType` as its first argument, which is the same type of value as `itemType` in the other find calls. It also accepts a name, a version number, and a revision number. It searches to find the item that matches these specifications, then returns the item number of that item.
 
+All of the item finding calls return a negative number if an error occurred in the search.
 
+## Getting a Pointer to an Item
+To find the absolute address of an item, use this call:
+```c
+void *LookupItem(Item i)
+```
+[LookupItem()](LookupItem) takes the item number of the item to locate as its only argument. If it finds the item, it returns a pointer to the item's `ItemNode` structure; if it doesn't find the item, it returns `NULL`. Once you have a pointer to the item, you can use it to read the values in the fields of the data structure. The `ItemNode` structure is protected by the system, so a user task can't write to it.
 
+## Checking If an Item Exists
+To see if an item exists, use this call:
+```c
+void *CheckItem(Item i, uint8 ftype, uint8 ntype)
+```
+[CheckItem()](CheckItem) accepts the item number of the item you want to check, followed by the folio type and the node type of the item. (`ftype` and `ntype` are the same as the arguments accepted by [MkNodeID()](MkNodeID), and are supplied with constants defined in appropriate header files.) When executed, the call returns a `NULL` if it can't find an item with the specified item number, or if it found an item but it didn't have the specified folio and node types. If the call finds an item that matches in all respects, it returns a pointer to that item.
 
+## Changing Item Ownership
+To change the ownership of an item from one task to another, use this call:
+```c
+Err SetItemOwner(Item i, Item newOwner)
+```
+The first argument of [SetItemOwner()](SetItemOwner) is the item number of the item for which to change ownership; its second argument is the item number of the task that is to be the new owner. The task that makes this call must be the owner of the item. If ownership transfer fails, the call returns a negative number (an error code).
 
+When ownership of an item changes, the item is removed from the former owner's resource table and placed in the new owner's resource table. This allows an item to remain in the system after the original owner dies; all items owned by a task are removed from the system when the task dies.
 
+## Changing an Item's Priority
+To change the priority of an item, a task should call:
+```c
+int32 SetItemPri(Item i, uint8 newpri)
+```
+Item priority determines how frequently system resources are allocated to an item. The higher its priority, the more often an item has access to the resources. The task must be the owner of the item to change its priority.
+[SetItemPri()](SetItemPri) accepts the item number of the item whose priority you want to change, followed by an unsigned 8-bit integer which specifies the new priority for the item. Priority values range from 0-255. The call returns the former priority value of the item if successful, otherwise it returns a negative number.
 
+# Deleting an Item
+When a task finishes with an item it owns, it should delete the item from the system to free resources for other uses. The task can use this call:
+```c
+Err DeleteItem(Item i)
+```
+[DeleteItem()](DeleteItem) accepts the item number of the item to delete. It returns 0 if successful, or an error code (a negative value) if an error occurs.
 
+Only use [DeleteItem()](DeleteItem) to delete items created with [CreateItem()](CreateItem). If you've used a convenience call to create an item, you must use the corresponding deletion routine. A task must own an item to delete it.
 
+Once an item is deleted, the kernel does not reuse the item number when it creates new items, to maintain the integrity of items. When a task tries to use an item number for a deleted item, the kernel informs the task that the item no longer exists.
+
+# Opening an Item
+When a task uses a system- supplied item such as a device or a folio, it opens the item instead of creating it. To open an item, use these calls:
+```c
+Item OpenItem(Item FoundItem, void *args)
+Item FindAndOpenItem(int32 cType, const TagArg *tags)
+Item FindAndOpenItemVA(int32 cType, uint32 tags, ...)
+```
+[OpenItem()](OpenItem) accepts the item number of the resource to be opened (which is found with [FindItem()](FindItem)) and a pointer. Currently, `NULL` should always be passed in for this argument.
+
+[FindAndOpenItem()](FindAndOpenItem) finds an item and opens it with one call. It works just like [FindItem()](FindItem), except that it automatically opens the item before returning it to you.
+
+# Closing an Item
+When a task finishes using an open item, it should close it so the kernel knows the item is no longer required by that task. When no tasks require an opened item, the kernel can remove the item from memory, freeing system resources. To close an item, use this call:
+```c
+Err CloseItem(Item i)
+```
+[CloseItem()](CloseItem) accepts the item number of the item to close. It returns 0 if successful or an error code (a negative value) if an error occurs.
+
+# Function Calls
+The following kernel function calls control items. See [Kernel Folio Calls](Kernel-Folio-Calls) for a complete description of these calls.
+
+## Creating Items
+* [CreateBufferedMsg()](CreateBufferedMsg) Creates a buffered message.
+* [CreateIOReq()](CreateIOReq) Creates an I/O request.
+* [CreateItem()](CreateItem) Creates an item.
+* [CreateMsg()](CreateMsg) Creates a standard message.
+* [CreateMsgPort()](CreateMsgPort) Creates a message port.
+* [CreateSemaphore()](CreateSemaphore) Creates a semaphore.
+* [CreateSmallMsg()](CreateSmallMsg) Creates a small message.
+* [CreateThread()](CreateThread) Creates a thread.
+* [CreateUniqueMsgPort()](CreateUniqueMsgPort) Creates a message port with a guaranteed unique name.
+* [CreateUniqueSemaphore()](CreateUniqueSemaphore) Creates a semaphore with a guaranteed unique name.
+
+## Opening Items
+* [FindAndOpenDevice()](FindAndOpenDevice) Finds and opens a device item.
+* [FindAndOpenFolio()](FindAndOpenFolio) Finds and opens a folio item.
+* [FindAndOpenItem()](FindAndOpenItem) Finds and opens an item.
+* [FindAndOpenNamedItem()](FindAndOpenNamedItem) Finds an item by name and opens it.
+* [OpenItem()](OpenItem) Opens a system item.
+* [OpenNamedDevice()](OpenNamedDevice) Opens the named device.
+
+## Managing Items
+* [CheckItem()](CheckItem) Checks to see if an item exists.
+* [FindDevice()](FindDevice) Finds a device item by name.
+* [FindFolio()](FindFolio) Finds a folio item by name.
+* [FindItem()](FindItem) Finds an item by type and tag arguments.
+* [FindMsgPort()](FindMsgPort) Finds a message port item by name.
+* [FindNamedItem()](FindNamedItem) Finds an item by name.
+* [FindSemaphore()](FindSemaphore) Finds a semaphore item by name.
+* [FindTask()](FindTask) Finds a task item by name.
+* [FindVersionedItem()](FindVersionedItem) Finds an item by name and version number.
+* [LookupItem()](LookupItem) Gets a pointer to an item.
+* [SetItemOwner()](SetItemOwner) Changes the owner of an item.
+* [SetItemPri()](SetItemPri) Changes the priority of an item.
+
+## Closing and Deleting Items
+* [CloseItem()](CloseItem) Closes a system item.
+* [CloseNamedDevice()](CloseNamedDevice) Closes a device item.
+* [DeleteIOReq()](DeleteIOReq) Deletes an [IOReq](IOReq) item.
+* [DeleteItem()](DeleteItem) Deletes an item.
+* [DeleteMsg()](DeleteMsg) Deletes a message item.
+* [DeleteMsgPort()](DeleteMsgPort) Deletes a message port item.
+* [DeleteSemaphore()](DeleteSemaphore) Deletes a semaphore item.
+* [DeleteThread()](DeleteThread) Deletes a thread.
 
 
 
