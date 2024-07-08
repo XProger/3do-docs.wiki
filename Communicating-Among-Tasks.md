@@ -380,7 +380,7 @@ Err ReplySmallMsg(Item msg, int32 result, uint32 val1, uint32 val2)
 
 When [ReplySmallMsg()](ReplySmallMsg) executes, it sends a message back in reply and returns a 0 if successful, or an error code (a negative number) if unsuccessful.
 
-## Standard and Buffered Messages
+### Standard and Buffered Messages
 To send back a standard or `buffered message` in reply, use this call:
 ```c
 Err ReplyMsg(Item msg, int32 result, const void *dataptr, int32 datasize)
